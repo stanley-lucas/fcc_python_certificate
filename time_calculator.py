@@ -68,11 +68,5 @@ def add_time(start, duration, dow=''):
     
     return new_time
 
-<<<<<<< HEAD
-        
-print(add_time("11:43 AM", "3:00"))
-=======
->>>>>>> 0cfb56c520c2fd30730e9bff90da45d97d7b919b
-
 
 
