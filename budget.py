@@ -52,7 +52,7 @@ class Category:
     def __str__(self):
         return self.on_print()
 
-def create_spend_chart(*categories):
+def create_spend_chart(categories):
     total_spent = 0
     pct_list  = []
     length_names = []
@@ -114,28 +114,21 @@ def create_spend_chart(*categories):
         bottom += ' '*5
         for name in namelists:
             bottom  += name[i] + ' '*2
-        bottom += '\n'
-    
-
-
-        
+        if i < max(length_names)-1:
+            bottom += '\n'
 
     return title + top + dasher + bottom
 
-food = Category("Food")
-food.deposit(1000, "initial deposit")
-food.withdraw(10.15, "groceries")
-food.withdraw(15.89, "restaurant and more food for dessert")
-clothing = Category("Clothing")
-food.transfer(50, clothing)
-clothing.withdraw(25.55)
-clothing.withdraw(100)
-auto = Category("Auto")
-auto.deposit(1000, "initial deposit")
-auto.withdraw(15)
-print(create_spend_chart(food, clothing, auto))
 
-# print(food)
-# print(clothing)
-# print(auto)
+food = Category("Food")
+entertainment = Category("Entertainment")
+business = Category("Business")
+food.deposit(900, "deposit")
+entertainment.deposit(900, "deposit")
+business.deposit(900, "deposit")
+food.withdraw(105.55)
+entertainment.withdraw(33.40)
+business.withdraw(10.99)
+print(create_spend_chart([business, food, entertainment]))
+
 
