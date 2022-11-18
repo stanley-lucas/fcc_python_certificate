@@ -1,4 +1,4 @@
-class Category:
+class Category:   
     def __init__(self, category):
         self.name = category
         self.ledger = []
@@ -22,7 +22,6 @@ class Category:
     def transfer(self, amount, destination):
         if self.check_funds(amount):
             self.withdraw(amount, "Transfer to " + destination.name)
-            self.balance -= amount
             destination.deposit(amount, "Transfer from " + self.name)
             return True
         else:
@@ -53,8 +52,27 @@ class Category:
     def __str__(self):
         return self.on_print()
 
-def create_spend_chart(list_categories):
-    pass
+def create_spend_chart(*categories):
+    total_spent = 0
+    pct_list  = []
+    for category in categories:
+        for i in category.ledger:
+            if i['amount'] < 0:
+                total_spent += i['amount']*(-1)
+    
+    for category in categories:
+        total_withdrawals = 0
+        pct = 0
+        for i in category.ledger:
+            if i['amount'] < 0:
+                total_withdrawals += i['amount']*(-1)
+        pct = int((total_withdrawals/total_spent*10))*10
+        pct_list.append(pct)
+
+
+    title = "Percentage spent by category"
+
+
 
 food = Category("Food")
 food.deposit(1000, "initial deposit")
@@ -67,8 +85,9 @@ clothing.withdraw(100)
 auto = Category("Auto")
 auto.deposit(1000, "initial deposit")
 auto.withdraw(15)
+print(create_spend_chart(food, clothing, auto))
 
-print(food)
-print(clothing)
-print(auto)
+# print(food)
+# print(clothing)
+# print(auto)
 
