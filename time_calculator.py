@@ -68,8 +68,6 @@ def add_time(start, duration, dow=''):
     
     return new_time
 
-        
-print(add_time("11:43 AM", "3:00"))
 
 
 
