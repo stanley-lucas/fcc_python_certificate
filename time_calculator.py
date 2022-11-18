@@ -19,15 +19,14 @@ def add_time(start, duration, dow=''):
         "saturday": 7
     }
     
-    start_join = start_hour*h1 + start_min
+    all_minutes = start_hour*h1 + start_min + duration_hour*h1 + duration_min
+
     if ampm == "PM":
-        start_join = start_hour*h1 + start_min + h12
-    duration_join  = duration_hour*h1 + duration_min
+        all_minutes += h12
+   
+    days = all_minutes//h24
 
-    join = start_join+duration_join
-    days = join//h24
-
-    result = join - h24*days
+    result = all_minutes - h24*days
 
     if result > h12:
         new_ampm = ampm
@@ -69,4 +68,20 @@ def add_time(start, duration, dow=''):
     return new_time
 
 
+print(add_time("3:00 PM", "3:10"))
+# Returns: 6:10 PM
 
+print(add_time("11:30 AM", "2:32", "Monday"))
+# Returns: 2:02 PM, Monday
+
+print(add_time("11:43 AM", "00:20"))
+# Returns: 12:03 PM
+
+print(add_time("10:10 PM", "3:30"))
+# Returns: 1:40 AM (next day)
+
+print(add_time("11:43 PM", "24:20", "tueSday"))
+# Returns: 12:03 AM, Thursday (2 days later)
+
+print(add_time("6:30 PM", "205:12"))
+# Returns: 7:42 AM (9 days later)

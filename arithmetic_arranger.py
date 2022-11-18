@@ -57,3 +57,4 @@ def arithmetic_arranger(problems, show_answer=False):
     
 
 print(arithmetic_arranger(["32 + 698", "3801 - 2", "45 + 43", "123 + 49"],True))
+print(arithmetic_arranger(["32 + 6456", "3801 - 2", "45 + 43", "1223 + 49"],True))
