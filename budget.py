@@ -55,24 +55,72 @@ class Category:
 def create_spend_chart(*categories):
     total_spent = 0
     pct_list  = []
+    length_names = []
+    namelists = []
+    bars = []
     for category in categories:
         for i in category.ledger:
             if i['amount'] < 0:
                 total_spent += i['amount']*(-1)
+
+        length_names.append(len(category.name))
     
     for category in categories:
         total_withdrawals = 0
         pct = 0
+        letters_list = []
+        bars_list = []
+
         for i in category.ledger:
             if i['amount'] < 0:
                 total_withdrawals += i['amount']*(-1)
         pct = int((total_withdrawals/total_spent*10))*10
         pct_list.append(pct)
+        
+        for i in range(100,-10,-10):
+            if i > pct:
+                bars_list.append(' ')
+            else: 
+                bars_list.append('o')
+        bars.append(bars_list)
+
+        longest_name = max(length_names)
+        if len(category.name) < longest_name:
+            n_spaces = longest_name - len(category.name)
+            new_name = category.name+' '*n_spaces
+            for letter in new_name:
+                letters_list.append(letter)
+        else:
+            for letter in category.name:
+                letters_list.append(letter)
+        
+        namelists.append(letters_list)
 
 
-    title = "Percentage spent by category"
+    title = "Percentage spent by category\n"
+    top = ''
+    counter = 0
+    for num in range(100,-10,-10):
+        top += str(num).rjust(3) + '| '
+        for i in range(len(bars)):
+            top += bars[i][counter] + ' '*2
+        top += '\n'
+        counter += 1
+    
+    dasher = ' '*4 + '-'*(3*len(bars)+1) + '\n'
+
+    bottom = ''
+    for i in range(max(length_names)):
+        bottom += ' '*5
+        for name in namelists:
+            bottom  += name[i] + ' '*2
+        bottom += '\n'
+    
 
 
+        
+
+    return title + top + dasher + bottom
 
 food = Category("Food")
 food.deposit(1000, "initial deposit")
